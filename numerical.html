@@ -5,16 +5,40 @@
   <title>Numerical Problem — EEE213</title>
 </head>
 <body>
-  <h1>Numerical Problem: Newton's Law of Cooling</h1>
-  <p><strong>Governing Equation:</strong></p>
-  <p>dT/dt = -k * (T - Ta)</p>
+  <h1>Numerical Problem: Ideal Single-Diode Solar Cell MPP</h1>
+
+  <h2>1. Problem Statement</h2>
+  <p>We model an ideal silicon photovoltaic cell at 300 K (Rs = 0 ohm, Rsh -> infinity) with I_ph = 3.5 A, I_0 = 1e-10 A, n = 1.2, and V_T = 0.02585 V. Governing equation: I(V) = I_ph - I_0 * (exp(V / (n * V_T)) - 1), P(V) = V * I(V). Goal: find V_mp (V), I_mp (A), and P_mp (W).</p>
+
+  <h2>2. Derivation</h2>
+  <p>MPP condition dP/dV = 0 gives f(V) = I_ph + I_0 - I_0*(1 + V/(n*V_T))*exp(V/(n*V_T)) = 0 (A).</p>
+  <p>Analytical derivative: f'(V) = -(I_0/(n*V_T))*(2 + V/(n*V_T))*exp(V/(n*V_T)) (A/V).</p>
+
+  <h2>3. Method</h2>
+  <p>1D Newton-Raphson from V_0 = 0.60 V, stopping when |f(V)| &lt; 1e-10 A and |dV| &lt; 1e-10 V (max 50 iterations).</p>
+
+  <h2>4. Results</h2>
+  <p>Converged in 10 iterations: <strong>V_mp = 0.656986 V</strong>, <strong>I_mp = 3.342196 A</strong>, <strong>P_mp = 2.195778 W</strong>, R_L = 0.1966 ohm.</p>
+  <pre>
+Iter | V (V)        | |f(V)| (A) | |dV| (V)
+ 1   | 0.7728226258 | 1.68e+02   | 1.73e-01
+ 2   | 0.7435659429 | 6.07e+01   | 2.93e-02
+ 3   | 0.7153657675 | 2.14e+01   | 2.82e-02
+ 4   | 0.6897642272 | 7.05e+00   | 2.56e-02
+ 5   | 0.6698920564 | 1.91e+00   | 1.99e-02
+ 6   | 0.6594211449 | 2.99e-01   | 1.05e-02
+ 7   | 0.6570834645 | 1.15e-02   | 2.34e-03
+ 8   | 0.6569866292 | 1.86e-05   | 9.68e-05
+ 9   | 0.6569864711 | 4.95e-11   | 1.58e-07
+10   | 0.6569864711 | 3.11e-15   | 4.20e-13
+  </pre>
+
+  <h2>5. Verification</h2>
   <ul>
-    <li><strong>T</strong>: object temperature (°C)</li>
-    <li><strong>Ta</strong>: ambient temperature (°C)</li>
-    <li><strong>t</strong>: time (min)</li>
-    <li><strong>k</strong>: cooling constant (min^-1)</li>
+    <li><strong>Finite-difference check (h = 1e-6 V):</strong> Max |diff| = 3.08e-08 A/V.</li>
+    <li><strong>Independent check (scipy.optimize.brentq on [0.0, 0.75] V):</strong> V_mp = 0.656986 V, agreement |V_newton - V_brentq| = 0.00e+00 V.</li>
   </ul>
-  <p><strong>Analytical Solution:</strong> T(t) = Ta + (T0 - Ta) * exp(-k * t)</p>
+
   <p><a href="index.html">Back to Home</a></p>
 </body>
 </html>
