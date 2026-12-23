@@ -97,3 +97,10 @@ Compressor discharge pressure (`CDP`) dominates predictions (`+16.7851 MWh` RMSE
 ## 6. Limitation
 
 Using a random 80/20 split and random 5-fold cross-validation ignores the chronological ordering of hourly measurements across multi-year operation. Because adjacent operating hours share similar ambient and turbine states, the random-split test RMSE may be slightly optimistic compared to predicting strictly unseen future operating years.
+## AI-Use Statement
+
+- **Tool and date:** Google Gemini, 23 December 2026.
+- **Purpose:** Assistance with Python debugging, Matplotlib plotting syntax, Markdown formatting, and reviewing English phrasing and word limits.
+- **What was used:** Selected helper snippets for ZIP loading, scikit-learn pipeline/diagnostic plots in `code/model.py` and `code/numerical.py`, plus Markdown structure suggestions adapted to my project.
+- **How it was checked:** I reviewed and edited all code and documentation, ran both scripts locally on the downloaded UCI dataset, cross-checked the solar-cell MPP independently with finite differences and `scipy.optimize.brentq`, and reproduced identical RMSE metrics and figures in a fresh download test.
+
