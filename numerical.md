@@ -65,6 +65,7 @@ $$V_{k+1} = V_k - \frac{f(V_k)}{f'(V_k)}$$
 - $R_L = 0.1966\ \Omega$
 
 ![Ideal Single-Diode Solar Cell P-V and I-V Curves](figures/solar_mpp.png)
+*Figure 1: Ideal single-diode solar cell P–V and I–V curves showing a unique maximum power point at $V_{mp} = 0.656986\text{ V}$, $I_{mp} = 3.342196\text{ A}$, and $P_{mp} = 2.195778\text{ W}$ (10 Newton–Raphson iterations, matching `brentq` to $0.00\text{e+00 V}$).*
 
 ## 5. Verification
 
