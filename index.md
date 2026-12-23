@@ -25,7 +25,11 @@ This study compares three supervised regression models—k-Nearest Neighbours (k
 
 ## AI-Use Statement
 
-Google Gemini was used during project preparation to suggest candidate open datasets, draft Python scripts (`code/numerical.py` and `code/model.py`), structure Markdown documentation, check form word limits, and assist with Windows environment troubleshooting. All code was executed locally by the author on the downloaded dataset, and every numerical result, table entry, and figure on this site comes directly from the reproduced terminal outputs of the scripts in this repository.
+- **Tool and date:** Google Gemini, 23 December 2026.
+- **Purpose:** Assistance with Python debugging, Matplotlib plotting syntax, Markdown formatting, and reviewing English phrasing and word limits.
+- **What was used:** Selected helper snippets for ZIP loading, scikit-learn pipeline/diagnostic plots in `code/model.py` and `code/numerical.py`, plus Markdown structure suggestions adapted to my project.
+- **How it was checked:** I reviewed and edited all code and documentation, ran both scripts locally on the downloaded UCI dataset, cross-checked the solar-cell MPP independently with finite differences and `scipy.optimize.brentq`, and reproduced identical RMSE metrics and figures in a fresh download test.
+
 
 ## References
 
