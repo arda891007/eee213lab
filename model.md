@@ -65,6 +65,7 @@
 As training size increases from `20%` (`4701` rows) to `100%` (`23508` rows), validation RMSE drops from `0.7503 MWh` to `0.6211 MWh` while training RMSE rises from `0.3053 MWh` to `0.4758 MWh`, narrowing the gap from `0.4451 MWh` to `0.1453 MWh`. Performance is primarily limited by **variance**, though the curves remain fairly close at full training size.
 
 ![Learning Curve — Gradient Boosting](figures/learning_curve.png)
+*Figure 1: Gradient Boosting learning curve showing 5-fold CV RMSE decreasing from 0.7503 MWh at 20% training data (4701 rows) to 0.6211 MWh at 100% (23508 rows) with a 0.1453 MWh gap above training RMSE (0.4758 MWh), indicating variance-limited performance.*
 
 ### Residual Analysis (Test Set)
 
@@ -76,6 +77,7 @@ As training size increases from `20%` (`4701` rows) to `100%` (`23508` rows), va
 Residuals are centered very close to zero with no global bias, but error spread increases in the highest predicted `TEY` tertile (`0.7523 MWh` vs. `0.4767 MWh` in the middle tertile).
 
 ![Residual Analysis — Gradient Boosting](figures/residuals.png)
+*Figure 2: Test-set residual diagnostics for Gradient Boosting showing near-zero mean error (0.0102 MWh, SD 0.6185 MWh; 95% of |errors| <= 1.2544 MWh) and widest spread in the highest predicted TEY tertile (SD 0.7523 MWh vs. 0.4767 MWh in the middle tertile).*
 
 ### Permutation Importance (`10` repeats, count; `seed = 42`)
 
@@ -93,6 +95,7 @@ Residuals are centered very close to zero with no global bias, but error spread 
 Compressor discharge pressure (`CDP`) dominates predictions (`+16.7851 MWh` RMSE increase when permuted), followed by turbine inlet temperature (`TIT`, `+3.6439 MWh`) and ambient temperature (`AT`, `+3.1682 MWh`).
 
 ![Permutation Importance — Gradient Boosting](figures/permutation_importance.png)
+*Figure 3: Test-set permutation importance (10 repeats, seed 42) showing that compressor discharge pressure (CDP, +16.7851 MWh) dominates TEY predictions, followed by turbine inlet temperature (TIT, +3.6439 MWh) and ambient temperature (AT, +3.1682 MWh).*
 
 ## 6. Limitation
 
